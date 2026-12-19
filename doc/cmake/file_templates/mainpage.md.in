@@ -29,14 +29,14 @@ STAR++ is provided as a CMake package composed of a single library, several publ
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Example STAR++ Import
-find_package(STARpp)
+find_package(STAR)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If no components are specified in the `find_package()` call, only the main library will be imported.
 
 STAR++ is also composed to gracefully support CMake's FetchContent mechanism. All exportable targets are named to match their corresponding component when packaged, and feature alias targets with the same names when building. This allows consumers to access the targets via the same name regardless of whether they are using a pre-built package of STAR++ or building it as a sub-project.
 
-For example, the `Base` component corresponds to the `starpp_base` target, which can also be referred to via `STARpp::Base`.
+For example, the `Base` component corresponds to the `star_base` target, which can also be referred to via `STAR::Base`.
 
 
 Getting Started
@@ -54,12 +54,12 @@ set(CMAKE_PREFIX_PATH ${CMAKE_PREFIX_PATH} path\to\starpp_package)
 
 3) Import the package
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-find_package(STARpp 0.1) # Or whichever version
+find_package(STAR 0.1) # Or whichever version
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 4) Link to the library
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-target_link_libraries(example_app PUBLIC STARpp::Base)
+target_link_libraries(example_app PUBLIC STAR::Base)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 5) Include the desired public headers in your code
@@ -150,24 +150,24 @@ Alternatively, you can use the `qt-cmake` wrapper for similar Qt environment aut
 
  - `all` - Builds the STAR++ library and reference application
  - `install` - Installs the build output into `CMAKE_INSTALL_PREFIX`
- - `starpp_base` - Builds the STAR++ library
- - `starpp_frontend` - Builds the STAR++ reference application
- - `starpp_docs` - Builds the STAR++ documentation
- - `starpp_tst_...` - Builds the various test targets. To actually run tests, just build the general CMake tests target `test`.
+ - `star_base` - Builds the STAR++ library
+ - `star_frontend` - Builds the STAR++ reference application
+ - `star_docs` - Builds the STAR++ documentation
+ - `star_tst_...` - Builds the various test targets. To actually run tests, just build the general CMake tests target `test`.
 
 ### CMake Install Components:
 
-- `starpp` - Installs top-level files (CMake package configuration files, etc.)
-- `starpp_base` - Installs the built library
-- `starpp_frontend` - Installs the built reference application
-- `starpp_docs` - Installs the built documentation
-- `starpp_misc` - Installs miscellaneous files (e.g. README.md/LICENSE)
+- `star` - Installs top-level files (CMake package configuration files, etc.)
+- `star_base` - Installs the built library
+- `star_frontend` - Installs the built reference application
+- `star_docs` - Installs the built documentation
+- `star_misc` - Installs miscellaneous files (e.g. README.md/LICENSE)
 
 If STAR++ is configured as a sub-project, its install components are automatically removed from the `all` component, as to not pollute the install directory of the top-level project. They can still be installed by directly referencing their component names as shown above.
 
 ### Documentation:
 
-In order for the `starpp_docs` target to be generated the CMake cache variable **STARPP_DOCS** must be set to *ON* when CMake is invoked:
+In order for the `star_docs` target to be generated the CMake cache variable **STARPP_DOCS** must be set to *ON* when CMake is invoked:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 cmake.exe (...) -D STARPP_DOCS=ON
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -284,7 +284,7 @@ add_executable(SomeExe
 
 target_link_libraries(SomeExe
     PRIVATE
-        STARpp::Base
+        STAR::Base
 )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

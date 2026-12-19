@@ -25,6 +25,9 @@ ob_standard_project_setup(
 set(PROJECT_NAME_FORMAL "STAR++")
 
 # Configuration options
+# TODO: Maybe make these options use the namespace as well as these are some of the last few
+# things to use the project name (i.e. STAR_TESTS instead). If so, be sure to update the doxygen
+# mainpage to match
 option(STARPP_TESTS "Build STAR++ tests" OFF)
 option(STARPP_DOCS "Build STAR++ documentation" OFF)
 option(STARPP_INSTALL_MISC "Enable installation of misc components (e.g README.md/LICENSE)" ON)
