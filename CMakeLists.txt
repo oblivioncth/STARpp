@@ -6,14 +6,14 @@ cmake_minimum_required(VERSION 3.23.0...3.26.0)
 # Project
 # NOTE: DON'T USE TRAILING ZEROS IN VERSIONS
 project(STARpp
-    VERSION 0.2.3
+    VERSION 0.2.3.1
     LANGUAGES CXX
     DESCRIPTION "C++ implementation of STAR voting"
 )
 
 # Get helper scripts
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchOBCMake.cmake)
-fetch_ob_cmake("v0.4.0.2")
+fetch_ob_cmake("v0.4.3.1")
 
 # Initialize project according to standard rules
 include(OB/Project)
@@ -25,6 +25,9 @@ ob_standard_project_setup(
 set(PROJECT_NAME_FORMAL "STAR++")
 
 # Configuration options
+# TODO: Maybe make these options use the namespace as well as these are some of the last few
+# things to use the project name (i.e. STAR_TESTS instead). If so, be sure to update the doxygen
+# mainpage to match
 option(STARPP_TESTS "Build STAR++ tests" OFF)
 option(STARPP_DOCS "Build STAR++ documentation" OFF)
 option(STARPP_INSTALL_MISC "Enable installation of misc components (e.g README.md/LICENSE)" ON)
@@ -66,7 +69,7 @@ set(STARPP_QX_COMPONENTS
 
 include(OB/FetchQx)
 ob_fetch_qx(
-    REF "v0.6.1"
+    REF "v0.7.3"
     COMPONENTS
         ${STARPP_QX_COMPONENTS}
 )
