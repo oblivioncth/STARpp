@@ -7,7 +7,7 @@ It exists as a CMake consumable library and reference command-line application t
 
 The original motivation for this project was to facilitate automated election result calculation of a single-round voting system for the [Philadelphia Film Critics Circle](https://philafcc.org/) annual awards, which was realized as the reference application.
 
-[![Dev Builds](https://github.com/oblivioncth/STARpp/actions/workflows/push-reaction.yml/badge.svg?branch=dev)](https://github.com/oblivioncth/STARpp/actions/workflows/push-reaction.yml)
+[![Dev Builds](https://github.com/oblivioncth/STARpp/actions/workflows/build-project.yml/badge.svg?branch=dev)](https://github.com/oblivioncth/STARpp/actions/workflows/build-project.yml)
 
 ## Features
 
