@@ -61,7 +61,7 @@ Lastly, the files are loaded via the application's command-line parameters as sh
 ### Usage
 The application uses the following syntax scheme:
     
-    STARpp <options>
+    STAR <options>
 
 **Options**:
  - **-h | --help | -?:** Prints usage information
@@ -76,7 +76,7 @@ The application uses the following syntax scheme:
 
 **Example:**
 
-    STARpp -c path/to/cat_config.ini -b path/to/ballot_box.csv
+    STAR -c path/to/cat_config.ini -b path/to/ballot_box.csv
     
 Using no calculator options will result in the application following the recommended standard STAR protocol when determining winners.
 
